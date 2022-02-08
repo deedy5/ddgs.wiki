@@ -1,4 +1,3 @@
-![Python >= 3.6](https://img.shields.io/badge/python->=3.6-red.svg) [![](https://badgen.net/github/release/deedy5/duckduckgo_search)](https://github.com/deedy5/duckduckgo_search/releases) [![](https://badge.fury.io/py/duckduckgo-search.svg)](https://pypi.org/project/duckduckgo-search) 
 ## Duckduckgo_search
 
 Search for words, documents, images, news, maps and text translation using the DuckDuckGo.com search engine.
@@ -7,13 +6,6 @@ Search for words, documents, images, news, maps and text translation using the D
 ```python
 pip install -I duckduckgo_search
 ```
-### Table of Contents  
-[Duckduckgo search operators](#duckduckgo-search-operators)  
-[1. ddg() - search by duckduckgo.com](#1-ddg---search-by-duckduckgocom)</br>
-[2. ddg_images() - image search by duckduckgo.com](#2-ddg_images---image-search-by-duckduckgocom)</br> 
-[3. ddg_news() - news search by duckduckgo.com](#3-ddg_news---news-search-by-duckduckgocom)</br>
-[4. ddg_maps() - map search by duckduckgo.com](#4-ddg_maps---map-search-by-duckduckgocom)</br>
-[5. ddg_translate() - translation by duckduckgo.com](#5-ddg_translate---translation-by-duckduckgocom)</br>
 ___
 ## Duckduckgo search operators
 
