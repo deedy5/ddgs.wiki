@@ -35,14 +35,15 @@ ___
 ```python
 from duckduckgo_search import ddg
 
-def ddg(keywords, region='wt-wt', safesearch='Moderate', time=None, max_results=28):
+def ddg(keywords, region='wt-wt', safesearch='Moderate', time=None, max_results=28, save_csv=False):
     ''' DuckDuckGo search
     keywords: keywords for query;
     safesearch: On (kp = 1), Moderate (kp = -1), Off (kp = -2);
     region: country of results - wt-wt (Global), us-en, uk-en, ru-ru, etc.;
     time: 'd' (day), 'w' (week), 'm' (month), 'y' (year), or 'year-month-date..year-month-date';    
     max_results = 28 gives a number of results not less than 28,   
-    maximum DDG gives out about 200 results.
+                  maximum DDG gives out about 200 results,
+    save_csv: if True, save results to csv file.
     '''
 ```
 ***Returns***
@@ -50,9 +51,8 @@ def ddg(keywords, region='wt-wt', safesearch='Moderate', time=None, max_results=
 [{'title': title of result,
   'href': href of result,
   'body': body of result,},
- {'title': title of result,
-  'href': href of result,
-  'body': body of result,}, ...]
+ ...
+ ]
 ```
 ***Example 1. Text search***
 ```python
@@ -91,7 +91,8 @@ ___
 from duckduckgo_search import ddg_images
 
 def ddg_images(keywords, region='wt-wt', safesearch='Moderate', time=None, size=None,
-           color=None, type_image=None, layout=None, license_image=None, max_results=100):
+           color=None, type_image=None, layout=None, license_image=None, max_results=100,
+           save_csv=False, save_images=False):
     ''' DuckDuckGo images search
     keywords: keywords for query;
     safesearch: On (kp = 1), Moderate (kp = -1), Off (kp = -2);
@@ -104,7 +105,9 @@ def ddg_images(keywords, region='wt-wt', safesearch='Moderate', time=None, size=
     license_image: any (All Creative Commons), Public (Public Domain), Share (Free to Share and Use),
              ShareCommercially (Free to Share and Use Commercially), Modify (Free to Modify, Share, and Use),
              ModifyCommercially (Free to Modify, Share, and Use Commercially);
-    max_results: number of results, maximum ddg_images gives out 1000 results.
+    max_results: number of results, maximum ddg_images gives out 1000 results,
+    save_csv: if True, save results to csv file,
+    save_images: if True, download and save images to 'keywords' folder.
     '''
 ```
 ***Returns***
@@ -141,13 +144,14 @@ ___
 ```python
 from duckduckgo_search import ddg_news
 
-def ddg_news(keywords, region='wt-wt', safesearch='Moderate', time=None, max_results=30):
+def ddg_news(keywords, region='wt-wt', safesearch='Moderate', time=None, max_results=30, save_csv=False):
     ''' DuckDuckGo news search
     keywords: keywords for query;
     safesearch: On (kp = 1), Moderate (kp = -1), Off (kp = -2);
     region: country of results - wt-wt (Global), us-en, uk-en, ru-ru, etc.;
     time: 'd' (day), 'w' (week), 'm' (month);    
-    max_results = 30, maximum DDG_news gives out 240 results.
+    max_results = 30, maximum DDG_news gives out 240 results,
+    save_csv: if True, save results to csv file.
     '''
 ```
 ***Returns***
@@ -183,7 +187,8 @@ ___
 from duckduckgo_search import ddg_maps
 
 def ddg_maps(keywords, place=None, street=None, city=None, county=None, state=None,
-             country=None, postalcode=None, latitude=None, longitude=None, radius=0):
+             country=None, postalcode=None, latitude=None, longitude=None, radius=0,
+             save_csv=False):
     ''' DuckDuckGo maps search
     keywords: keywords for query;
     place: simplified search - if set, the other parameters are not used;
@@ -196,7 +201,8 @@ def ddg_maps(keywords, place=None, street=None, city=None, county=None, state=No
     latitude: geographic coordinate that specifies the north–south position;
     longitude: geographic coordinate that specifies the east–west position;
         if latitude and longitude are set, the other parameters are not used.
-    radius: expand the search square by the distance in kilometers. 
+    radius: expand the search square by the distance in kilometers,
+    save_csv: if True, save results to csv file.
     '''
 ```
 ***Returns***
@@ -265,6 +271,7 @@ print(r)
 [
 {'title': 'Clínica Integrada de Odontologia', 'address': 'Avenida Presidente Castelo Branco, São Gabriel da Cachoeira - AM, 69750, Brazil', 'country_code': 'BR', 'latitude': -0.130427164469837, 'longitude': -67.0899445932125, 'url': '', 'desc': None, 'phone': '+559734711654', 'image': None, 'source': 'https://maps.apple.com/place?q=Cl%C3%ADnica%20Integrada%20de%20Odontologia&auid=7074519049033716214&address=Avenida%20Presidente%20Castelo%20Branco,%20S%C3%A3o%20Gabriel%20da%20Cachoeira%20-%20AM,%2069750,%20Brazil&ll=-0.13042716446983657,-67.08994459321246', 'links': None, 'hours': ''},
 {'title': 'DNS Odontomedica', 'address': 'Rua Alfredo Macêdo, 102, São Gabriel da Cachoeira - AM, 69750-000, Brazil', 'country_code': 'BR', 'latitude': -0.1242364, 'longitude': -67.0890056, 'url': 'http://www.dnsodontologica.com.br', 'desc': None, 'phone': '+559734712066', 'image': None, 'source': 'https://maps.apple.com/place?q=DNS%20Odontomedica&auid=9296844468385454246&address=Rua%20Alfredo%20Mac%C3%AAdo,%20102,%20S%C3%A3o%20Gabriel%20da%20Cachoeira%20-%20AM,%2069750-000,%20Brazil&ll=-0.1242364,-67.0890056', 'links': None, 'hours': ''},
+
 ...
 ]
 ```
