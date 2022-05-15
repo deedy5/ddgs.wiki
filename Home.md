@@ -8,10 +8,11 @@ pip install -U duckduckgo_search
 ```
 ___
 ### CLI version
-to save results to csv or download images from the command line
 ```
 python3 -m duckduckgo_search --help
 ```
+![CLI gif](https://github.com/deedy5/duckduckgo_search/raw/main/duckduckgo_search.gif)
+
 ___
 ### Table of Contents  
 [Duckduckgo search operators](#duckduckgo-search-operators)  
