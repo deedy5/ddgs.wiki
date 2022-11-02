@@ -22,6 +22,8 @@ ___
 ### Table of Contents  
 [Duckduckgo search operators](#duckduckgo-search-operators)
 
+[Using proxy](#using-proxy)</br>
+
 [1. ddg()](#1-ddg---search-by-duckduckgocom)</br>
 
 [2. ddg_images()](#2-ddg_images---image-search-by-duckduckgocom)</br>
@@ -47,6 +49,20 @@ ___
 | cats -site:example.com |	Pages about cats, excluding example.com |
 | intitle:dogs |	Page title includes the word "dogs" |
 | inurl:cats  |	Page url includes the word "cats" |
+___
+### Using proxy
+```python3
+from duckduckgo_search import ddg
+from duckduckgo_search.utils import SESSION
+
+
+SESSION.proxies = {
+    "http": f"socks5h://localhost:9150",
+    "https": f"socks5h://localhost:9150"
+}
+r = ddg("Don't Worry, Be Happy")
+print(r)
+```
 ___
 ## 1. ddg() - search by duckduckgo.com
 
